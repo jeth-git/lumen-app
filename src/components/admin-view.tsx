@@ -144,7 +144,7 @@ export function AdminView({ tab }: { tab: AdminTab }) {
         setData(res);
       } catch (err) {
         if (err instanceof ApiError && err.status === 401) {
-          router.push('/');
+          router.push('/signin');
           return;
         }
         setError(errorMessage(err));

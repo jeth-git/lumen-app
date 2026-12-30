@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function ClientLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
-  if (!user) redirect('/');
+  if (!user) redirect('/signin');
   if (user.role !== 'client') redirect(user.role === 'counselor' ? '/counselor' : '/admin');
   return (
     <WorkspaceProvider initialUser={sanitizeUser(user)}>

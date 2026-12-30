@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function CounselorLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
-  if (!user) redirect('/');
+  if (!user) redirect('/signin');
   if (user.role !== 'counselor') redirect(user.role === 'admin' ? '/admin' : '/guidance');
 
   const profile = readDb().counselors.find((c) => c.userId === user.id);

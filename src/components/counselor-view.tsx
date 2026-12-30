@@ -95,7 +95,7 @@ export function CounselorView({ tab }: { tab: 'clients' | 'credentials' }) {
       });
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
-        router.push('/');
+        router.push('/signin');
         return;
       }
       setError(errorMessage(err));

@@ -37,7 +37,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
     try {
       await updateMe({ lang: next });
     } catch {
-      router.push('/');
+      router.push('/signin');
     } finally {
       setBusy('');
     }
@@ -49,7 +49,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
     try {
       await updateMe({ lowData: !lowData });
     } catch {
-      router.push('/');
+      router.push('/signin');
     } finally {
       setBusy('');
     }

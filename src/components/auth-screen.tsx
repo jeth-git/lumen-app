@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
@@ -39,11 +40,17 @@ function destFor(role: Role): string {
   return role === 'counselor' ? '/counselor' : role === 'admin' ? '/admin' : '/guidance';
 }
 
-export function AuthScreen() {
+export function AuthScreen({
+  initialRole = 'client',
+  initialApply = false,
+}: {
+  initialRole?: Role;
+  initialApply?: boolean;
+}) {
   const router = useRouter();
   const t = (key: TKey, vars?: Record<string, string | number>) => translate('en', key, vars);
 
-  const [role, setRole] = useState<Role>('client');
+  const [role, setRole] = useState<Role>(initialRole);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -51,7 +58,7 @@ export function AuthScreen() {
   const [step, setStep] = useState<'login' | '2fa'>('login');
   const [code, setCode] = useState('');
   const [demoCode, setDemoCode] = useState<string | undefined>(undefined);
-  const [modal, setModal] = useState<null | 'signup' | 'apply' | 'forgot'>(null);
+  const [modal, setModal] = useState<null | 'signup' | 'apply' | 'forgot'>(initialApply ? 'apply' : null);
   const [categories, setCategories] = useState<Category[]>([]);
 
   useEffect(() => {
@@ -188,6 +195,13 @@ export function AuthScreen() {
         </div>
 
         <div className="w-full max-w-[460px]">
+          <Link
+            href="/"
+            className="mb-5 inline-flex items-center gap-1.5 rounded-lg text-[12px] font-semibold text-ink-soft transition-colors hover:text-ink"
+          >
+            <ArrowLeft size={14} />
+            Back to home
+          </Link>
           <div className="mb-6">
             <h2 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ink">
               {step === '2fa' ? t('auth_2fa_title') : 'One Lumen. Three doors.'}

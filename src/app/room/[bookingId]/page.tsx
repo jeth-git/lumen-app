@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export default async function RoomPage({ params }: { params: Promise<{ bookingId: string }> }) {
   const { bookingId } = await params;
   const user = await getCurrentUser();
-  if (!user) redirect('/');
+  if (!user) redirect('/signin');
 
   const db = readDb();
   const booking = db.bookings.find((b) => b.id === bookingId);
